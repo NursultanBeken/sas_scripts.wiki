@@ -1,3 +1,12 @@
+### подключение к ms sql
+proc sql;
+connect to odbc as mssql(DSN=MyDSN user=SAS pw=SAS);
+execute ( select TABLE_NAME, COLUMN_NAME, CHARACTER_SET_NAME
+from INFORMATION_SCHEMA.COLUMNS where TABLE_NAME = 'dropme_12052017_01' 
+) by mssql;
+quit;
+
+
 ### compare macroVar with string 
 %if "&mvDeliveryDistribFlg" = "Y" %then %do;
 
