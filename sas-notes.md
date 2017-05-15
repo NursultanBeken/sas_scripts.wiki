@@ -6,6 +6,12 @@ from INFORMATION_SCHEMA.COLUMNS where TABLE_NAME = 'dropme_12052017_01'
 ) by mssql;  
 quit;  
 
+### connect to oracle  
+proc sql noprint;  
+connect to oracle as ora(AuthDomain=&CDM_AUTH Path=&CDM_PATH);  
+execute( .... ) by ora;  
+disconnect from ora;  
+quit;  
 
 ### compare macroVar with string 
 %if "&mvDeliveryDistribFlg" = "Y" %then %do;
