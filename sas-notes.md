@@ -1,3 +1,8 @@
+### конвертнуть обратно в дату   
+x = 123;
+put (x,date.);
+если там число больше то datetime
+
 ### connect to ms sql
 proc sql;  
 connect to odbc as mssql(DSN=MyDSN user=xxx pw=xx);  
