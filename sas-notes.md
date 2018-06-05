@@ -35,3 +35,12 @@ into :mvDeliveryDistribFlg separated by ''
 			where ce.COMMUNICATION_SK = 17983;  
 quit;  
 %if &mvDeliveryDistribFlg eq  %then %do;  
+
+###Отнять дату
+	%let mvRetentionPeriod = 2; /*in months*/
+
+	/*get current date*/
+	%LET DATE=%SYSFUNC(DATETIME());
+    %LET MONTH_END_DT = %SYSFUNC(INTNX(DTMONTH, &DATE., -&mvRetentionPeriod,same));
+
+	%PUT MONTH_END_DT = %SYSFUNC(PUTN(&MONTH_END_DT, DATETIME19.));
